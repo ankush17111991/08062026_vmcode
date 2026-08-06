@@ -1,32 +1,52 @@
-name: Terraform CI
+name: Terraform Azure Deployment
 
 on:
   push:
     branches:
-      - master
-  pull_request:
-    branches:
-      - master
+      - main
+
+permissions:
+  contents: read
 
 jobs:
   terraform:
+
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: env/dev
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+    - name: Checkout code
+      uses: actions/checkout@v4
 
-      - name: Terraform Init
-        run: terraform init
-        working-directory: env/dev
+    - name: Azure Login
+      uses: azure/login@v2
+      with:
+        creds: |
+          {
+            "clientId": "${{ secrets.ARM_CLIENT_ID }}",
+            "clientSecret": "${{ secrets.ARM_CLIENT_SECRET }}",
+            "subscriptionId": "${{ secrets.ARM_SUBSCRIPTION_ID }}",
+            "tenantId": "${{ secrets.ARM_TENANT_ID }}"
+          }
 
-      - name: Terraform Validate
-        run: terraform validate
-        working-directory: env/dev
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
 
-      - name: Terraform Plan
-        run: terraform plan
-        working-directory: env/dev
+    - name: Terraform Format Check
+      run: terraform fmt -check
+
+    - name: Terraform Init
+      run: terraform init
+
+    - name: Terraform Validate
+      run: terraform validate
+
+    - name: Terraform Plan
+      run: terraform plan
+
+    - name: Terraform Apply
+      run: terraform apply -auto-approve
