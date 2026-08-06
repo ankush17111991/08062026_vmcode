@@ -28,10 +28,10 @@ jobs:
       with:
         creds: |
           {
-            "clientId": "${{ secrets.ARM_CLIENT_ID }}",
-            "clientSecret": "${{ secrets.ARM_CLIENT_SECRET }}",
-            "subscriptionId": "${{ secrets.ARM_SUBSCRIPTION_ID }}",
-            "tenantId": "${{ secrets.ARM_TENANT_ID }}"
+            "clientId": "341c8c36-d5ce-4bad-b9df-84fc85ed4e8f",
+            "clientSecret": "Fgu8Q~7rHCHmljg2KMsG9_3bEhmXxTZKRfinlaCU",
+            "subscriptionId": "8eea2abd-6f2b-46d1-adf4-1e59650cd40e",
+            "tenantId": "6551350d-f155-4922-8b0d-94377cd90418"
           }
 
     - name: Setup Terraform
