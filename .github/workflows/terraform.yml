@@ -1,5 +1,6 @@
 name: Terraform Azure Deployment
 
+
 on:
   push:
     branches:
@@ -27,10 +28,10 @@ jobs:
       with:
         creds: |
           {
-            "clientId": "${{ secrets.ARM_CLIENT_ID }}",
-            "clientSecret": "${{ secrets.ARM_CLIENT_SECRET }}",
-            "subscriptionId": "${{ secrets.ARM_SUBSCRIPTION_ID }}",
-            "tenantId": "${{ secrets.ARM_TENANT_ID }}"
+           "appId": "341c8c36-d5ce-4bad-b9df-84fc85ed4e8f",
+           "displayName": "github-actions",
+           "password": "Fgu8Q~7rHCHmljg2KMsG9_3bEhmXxTZKRfinlaCU",
+           "tenant": "6551350d-f155-4922-8b0d-94377cd90418"
           }
 
     - name: Setup Terraform
